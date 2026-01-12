@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/travel_agency.styles.css" asp-append-version="true" />
+</head>
+<body style="background-color:#FFFBF3;">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3"
+             style="background-color:#677055;">
+            <div class="container-fluid position-relative">
+                <!-- Логотип с абсолютным позиционированием -->
+                <a class="navbar-brand position-absolute top-0 start-50 translate-middle-x py-2"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   style="color:#381C04; font-weight:600;">
+                    Kesirass Админ-панель
+                </a>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <!-- Левая часть - навигация -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index"
+                               style="color:#381C04;">
+                                Контакты для связи
+                            </a>
+                        </li>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Applications"
+                                   asp-action="Index"
+                                   style="color:#381C04;">
+                                    Заявки
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole("SmallAdmin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Teams"
+                                   asp-action="Index"
+                                   style="color:#381C04;">
+                                    Команда
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole("MediumAdmin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Tours"
+                                   asp-action="Index"
+                                   style="color:#381C04;">
+                                    Туры
+                                </a>
+                            </li>
+                        }
+                        @if (User.IsInRole("MainAdmin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Roles"
+                                   asp-action="Index"
+                                   style="color:#381C04;">
+                                    Роли
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Правая часть - контакты -->
+                    <ul class="navbar-nav">
+                        <partial name="_LoginPartial" />
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted"
+            style="background-color:#FEFADF;">
+        <div class="container">
+            &copy; 2025 - travel_agency -
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index"
+               style="color:#381C04;">
+                Связаться с нами
+            </a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

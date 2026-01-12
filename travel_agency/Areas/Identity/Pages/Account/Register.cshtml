@@ -1,0 +1,99 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<h1 style="text-align:center; color:#1C290D; margin-bottom:30px;">
+    @ViewData["Title"]
+</h1>
+
+<div class="row" style="
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-color:#FEFADF;
+">
+    <div class="col-md-4" style="
+        background-color:rgba(255, 251, 243, 0.9);
+        padding:30px;
+        border-radius:12px;
+        box-shadow:0 8px 20px rgba(28, 41, 13, 0.15);
+    ">
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <h2 style="color:#381C04; text-align:center; margin-bottom:20px;">
+                Создайте новый аккаунт:
+            </h2>
+            <hr style="border-color:#B6B49D; opacity:0.6;" />
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       autocomplete="username"
+                       aria-required="true"
+                       placeholder="name@example.com"
+                       style="
+                           background-color:#FFFBF3;
+                           border:1px solid #A19379;
+                           color:black;
+                       " />
+                <label asp-for="Input.Email" style="color:#677055;">
+                    Введите почту
+                </label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       autocomplete="new-password"
+                       aria-required="true"
+                       placeholder="password"
+                       style="
+                           background-color:#FFFBF3;
+                           border:1px solid #A19379;
+                           color:black;
+                       " />
+                <label asp-for="Input.Password" style="color:#677055;">
+                    Введите пароль
+                </label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword"
+                       class="form-control"
+                       autocomplete="new-password"
+                       aria-required="true"
+                       placeholder="password"
+                       style="
+                           background-color:#FFFBF3;
+                           border:1px solid #A19379;
+                           color:black;
+                       " />
+                <label asp-for="Input.ConfirmPassword" style="color:#677055;">
+                    Повторите пароль
+                </label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button id="registerSubmit"
+                    type="submit"
+                    class="w-100 btn btn-lg btn-primary"
+                    style="
+                        background-color:#755F47;
+                        border:none;
+                        color:#FFFBF3;
+                        margin-top:10px;
+                    ">
+                Зарегистрироваться
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

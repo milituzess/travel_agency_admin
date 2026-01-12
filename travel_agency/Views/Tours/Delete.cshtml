@@ -1,0 +1,75 @@
+﻿@model travel_agency.Models.Tours
+
+@{
+    ViewData["Title"] = "Удаление тура";
+}
+
+<h1 class="display-4" style="color:#1C290D; margin-bottom:30px; text-align:center;">
+    Удаление тура
+</h1>
+
+<h4 style="color:#381C04; margin-bottom:20px; text-align:center;">Вы точно хотите удалить этот тур?</h4>
+<hr style="border-color:#B6B49D; opacity:0.6;" />
+
+<div class="row" style="justify-content:center;">
+    <div class="col-md-6" style="background-color:#FFFBF3; border:1px solid #A19379; border-radius:12px; padding:20px;">
+        <dl class="row mb-4">
+            <dt class="col-sm-4" style="color:#677055;">@Html.DisplayNameFor(model => model.Title)</dt>
+            <dd class="col-sm-8" style="color:black;">@Html.DisplayFor(model => model.Title)</dd>
+
+            <dt class="col-sm-4" style="color:#677055;">@Html.DisplayNameFor(model => model.StartDate)</dt>
+            <dd class="col-sm-8" style="color:black;">@Html.DisplayFor(model => model.StartDate)</dd>
+
+            <dt class="col-sm-4" style="color:#677055;">@Html.DisplayNameFor(model => model.EndDate)</dt>
+            <dd class="col-sm-8" style="color:black;">@Html.DisplayFor(model => model.EndDate)</dd>
+
+            <dt class="col-sm-4" style="color:#677055;">@Html.DisplayNameFor(model => model.Description)</dt>
+            <dd class="col-sm-8" style="color:black;">@Html.DisplayFor(model => model.Description)</dd>
+
+            <dt class="col-sm-4" style="color:#677055;">@Html.DisplayNameFor(model => model.Price)</dt>
+            <dd class="col-sm-8" style="color:black;">@Html.DisplayFor(model => model.Price)</dd>
+
+            <dt class="col-sm-4" style="color:#677055;">@Html.DisplayNameFor(model => model.Availability)</dt>
+            <dd class="col-sm-8" style="color:black;">@Html.DisplayFor(model => model.Availability)</dd>
+        </dl>
+
+        <form asp-action="Delete" class="d-flex justify-content-between">
+            <input type="hidden" asp-for="Id" />
+
+            <input type="submit"
+                   value="Удалить"
+                   style="
+                       flex:1;
+                       padding:12px 0;
+                       margin-right:10px;
+                       font-size:18px;
+                       background-color:#381C04;
+                       color:#FFFBF3;
+                       border:none;
+                       border-radius:12px;
+                       transition:opacity 0.2s;
+                       text-align:center;
+                   "
+                   onmouseover="this.style.opacity='0.8'"
+                   onmouseout="this.style.opacity='1'" />
+
+            <a asp-action="Index"
+               style="
+                   flex:1;
+                   display:inline-block;
+                   padding:12px 0;
+                   font-size:18px;
+                   background-color:#677055;
+                   color:#FFFBF3;
+                   text-decoration:none;
+                   border-radius:12px;
+                   text-align:center;
+                   transition:opacity 0.2s;
+               "
+               onmouseover="this.style.opacity='0.8'"
+               onmouseout="this.style.opacity='1'">
+                Назад
+            </a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole>
+
+@{
+    ViewData["Title"] = "Список ролей";
+}
+
+<h1 class="display-4" style="color:#1C290D; margin-bottom:30px;">
+    Список ролей
+</h1>
+
+<table class="table"
+       style="
+           background-color:#FFFBF3;
+           border-radius:12px;
+           overflow:hidden;
+           box-shadow:0 6px 15px rgba(28, 41, 13, 0.15);
+       ">
+    <tbody>
+        @foreach (var role in Model)
+        {
+            <tr style="border-top:1px solid #B6B49D;">
+                <td style="color:black; font-size:18px;">
+                    @role.Name
+                </td>
+                <td>
+                    <form asp-action="Delete" asp-route-id="@role.Id" method="post">
+                        <button type="submit"
+                                style="
+                                        display:inline-block;
+                                        padding:6px 14px;
+                                        margin:4px;
+                                        font-size:14px;
+                                        background-color:#381C04;
+                                        color:#FFFBF3;
+                                        border:none;
+                                        border-radius:8px;
+                                        transition:opacity 0.2s;
+                                    "
+                                onmouseover="this.style.opacity='0.8'"
+                                onmouseout="this.style.opacity='1'">
+                            Удалить
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Create"
+       style="
+           display:inline-block;
+           padding:12px 28px;
+           margin:10px 10px 0 0;
+           font-size:20px;
+           background-color:#677055;
+           color:#FFFBF3;
+           text-decoration:none;
+           border-radius:12px;
+           transition:opacity 0.2s;
+       "
+       onmouseover="this.style.opacity='0.8'"
+       onmouseout="this.style.opacity='1'">
+        Добавить роль
+    </a>
+
+    <a asp-action="UserList"
+       style="
+           display:inline-block;
+           padding:12px 28px;
+           margin:10px 0;
+           font-size:20px;
+           background-color:#755F47;
+           color:#FFFBF3;
+           text-decoration:none;
+           border-radius:12px;
+           transition:opacity 0.2s;
+       "
+       onmouseover="this.style.opacity='0.8'"
+       onmouseout="this.style.opacity='1'">
+        Список пользователей
+    </a>
+</p>

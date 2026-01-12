@@ -1,0 +1,114 @@
+﻿@model IEnumerable<travel_agency.Models.Team>
+
+@{
+    ViewData["Title"] = "Управление командой";
+}
+
+<h1 class="display-4" style="color:#1C290D; margin-bottom:30px;">
+    Управление командой
+</h1>
+
+<p>
+    <a asp-action="Create"
+       style="
+           display:inline-block;
+           padding:12px 28px;
+           margin:10px 0;
+           font-size:20px;
+           background-color:#677055;
+           color:#FFFBF3;
+           text-decoration:none;
+           border-radius:12px;
+           transition:opacity 0.2s;
+       "
+       onmouseover="this.style.opacity='0.8'"
+       onmouseout="this.style.opacity='1'">
+        Добавить сотрудника
+    </a>
+</p>
+
+<table class="table"
+       style="
+           background-color:#FFFBF3;
+           border-radius:12px;
+           overflow:hidden;
+           box-shadow:0 6px 15px rgba(28, 41, 13, 0.15);
+       ">
+    <thead style="background-color:#B6B49D;">
+        <tr>
+            <th style="color:#381C04;">@Html.DisplayNameFor(model => model.FullName)</th>
+            <th style="color:#381C04;">@Html.DisplayNameFor(model => model.Position)</th>
+            <th style="color:#381C04;">@Html.DisplayNameFor(model => model.Description)</th>
+            <th style="color:#381C04;">@Html.DisplayNameFor(model => model.Email)</th>
+            <th style="color:#381C04;">@Html.DisplayNameFor(model => model.PhoneNumber)</th>
+            <th style="color:#381C04;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr style="border-top:1px solid #B6B49D;">
+                <td style="color:black;">@Html.DisplayFor(modelItem => item.FullName)</td>
+                <td style="color:black;">@Html.DisplayFor(modelItem => item.Position)</td>
+                <td style="color:black;">@Html.DisplayFor(modelItem => item.Description)</td>
+                <td style="color:black;">@Html.DisplayFor(modelItem => item.Email)</td>
+                <td style="color:black;">@Html.DisplayFor(modelItem => item.PhoneNumber)</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       style="
+                               display:inline-block;
+                               padding:6px 14px;
+                               margin:4px;
+                               font-size:14px;
+                               background-color:#755F47;
+                               color:#FFFBF3;
+                               text-decoration:none;
+                               border-radius:8px;
+                               transition:opacity 0.2s;
+                           "
+                       onmouseover="this.style.opacity='0.8'"
+                       onmouseout="this.style.opacity='1'">
+                        Редактировать
+                    </a>
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.Id"
+                       style="
+                               display:inline-block;
+                               padding:6px 14px;
+                               margin:4px;
+                               font-size:14px;
+                               background-color:#677055;
+                               color:#FFFBF3;
+                               text-decoration:none;
+                               border-radius:8px;
+                               transition:opacity 0.2s;
+                           "
+                       onmouseover="this.style.opacity='0.8'"
+                       onmouseout="this.style.opacity='1'">
+                        Подробнее
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       style="
+                               display:inline-block;
+                               padding:6px 14px;
+                               margin:4px;
+                               font-size:14px;
+                               background-color:#381C04;
+                               color:#FFFBF3;
+                               text-decoration:none;
+                               border-radius:8px;
+                               transition:opacity 0.2s;
+                           "
+                       onmouseover="this.style.opacity='0.8'"
+                       onmouseout="this.style.opacity='1'">
+                        Удалить
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

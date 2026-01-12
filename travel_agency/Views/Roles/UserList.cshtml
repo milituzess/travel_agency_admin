@@ -1,0 +1,65 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "Пользователи";
+}
+
+<h1 class="display-4" style="color:#1C290D; margin-bottom:30px; text-align:center;">
+    Список пользователей
+</h1>
+
+<div class="row" style="justify-content:center;">
+    <div class="col-md-8" style="background-color:#FFFBF3; border:1px solid #A19379; border-radius:12px; padding:20px;">
+        <table class="table mb-4" style="color:black;">
+            <thead>
+                <tr style="color:#677055;">
+                    <th>Email</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.Email</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-userid="@user.Id"
+                               style="
+                                       display:inline-block;
+                                       padding:8px 16px;
+                                       font-size:16px;
+                                       background-color:#677055;
+                                       color:#FFFBF3;
+                                       text-decoration:none;
+                                       border-radius:12px;
+                                       transition:opacity 0.2s;
+                                   "
+                               onmouseover="this.style.opacity='0.8'"
+                               onmouseout="this.style.opacity='1'">
+                                Права доступа
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <a asp-action="Index"
+           style="
+               display:inline-block;
+               padding:12px 0;
+               width:100%;
+               font-size:18px;
+               background-color:#677055;
+               color:#FFFBF3;
+               text-decoration:none;
+               border-radius:12px;
+               text-align:center;
+               transition:opacity 0.2s;
+           "
+           onmouseover="this.style.opacity='0.8'"
+           onmouseout="this.style.opacity='1'">
+            Назад
+        </a>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+﻿@model travel_agency.Models.Application
+
+@{
+    ViewData["Title"] = "Детали заявки";
+}
+
+<h1 class="display-4" style="color:#1C290D; margin-bottom:30px; text-align:center;">
+    Подробная информация о заявке
+</h1>
+
+<div style="background-color:#FFFBF3; border:1px solid #A19379; border-radius:12px; padding:20px; max-width:800px; margin:0 auto;">
+    <hr style="border-color:#B6B49D; opacity:0.6;" />
+    <dl class="row">
+        <dt class="col-sm-2"> @Html.DisplayNameFor(model => model.ClientName) </dt>
+        <dd class="col-sm-10"> @Html.DisplayFor(model => model.ClientName) </dd>
+
+        <dt class="col-sm-2"> @Html.DisplayNameFor(model => model.PhoneNumber) </dt>
+        <dd class="col-sm-10"> @Html.DisplayFor(model => model.PhoneNumber) </dd>
+
+        <dt class="col-sm-2"> @Html.DisplayNameFor(model => model.TourName) </dt>
+        <dd class="col-sm-10"> @Html.DisplayFor(model => model.TourName) </dd>
+
+        <dt class="col-sm-2"> @Html.DisplayNameFor(model => model.Comment) </dt>
+        <dd class="col-sm-10"> @Html.DisplayFor(model => model.Comment) </dd>
+
+        <dt class="col-sm-2"> @Html.DisplayNameFor(model => model.ApplicationDate) </dt>
+        <dd class="col-sm-10"> @Html.DisplayFor(model => model.ApplicationDate) </dd>
+
+        <dt class="col-sm-2"> @Html.DisplayNameFor(model => model.ApplicationStatus) </dt>
+        <dd class="col-sm-10"> @Html.DisplayFor(model => model.ApplicationStatus) </dd>
+    </dl>
+</div>
+
+<div class="d-flex justify-content-center" style="margin-top:20px; max-width:800px; margin-left:auto; margin-right:auto;">
+    <a asp-action="Edit" asp-route-id="@Model?.Id"
+       style="
+           flex:1;
+           display:inline-block;
+           padding:12px 0;
+           margin-right:10px;
+           font-size:18px;
+           background-color:#381C04;
+           color:#FFFBF3;
+           text-decoration:none;
+           border-radius:12px;
+           text-align:center;
+           transition:opacity 0.2s;
+       "
+       onmouseover="this.style.opacity='0.8'"
+       onmouseout="this.style.opacity='1'">
+        Редактировать
+    </a>
+
+    <a asp-action="Index"
+       style="
+           flex:1;
+           display:inline-block;
+           padding:12px 0;
+           font-size:18px;
+           background-color:#677055;
+           color:#FFFBF3;
+           text-decoration:none;
+           border-radius:12px;
+           text-align:center;
+           transition:opacity 0.2s;
+       "
+       onmouseover="this.style.opacity='0.8'"
+       onmouseout="this.style.opacity='1'">
+        Назад
+    </a>
+</div>
